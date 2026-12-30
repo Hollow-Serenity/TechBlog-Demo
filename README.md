@@ -22,6 +22,14 @@ You need Java 25. The included wrapper downloads Maven for you the first time.
 ```
 
 On Windows, use `mvnw.cmd` instead of `./mvnw`. Then send the requests in `demo.http` in order
-(IntelliJ IDEA can run them directly; VS Code needs the REST Client extension).
+(IntelliJ IDEA Ultimate can run them directly; VS Code needs the REST Client extension).
+Start with a freshly started app, because step 4 approves draft number 2.
+
+Prefer the terminal? With curl 7.82 or newer and jq:
+
+```
+curl -s localhost:8080/open/issues --json @trick.json | jq .publicComments
+curl -s localhost:8080/safe/issues --json @trick.json | jq .waitingForApproval
+```
 
 The approve step has no login, so the app only listens on your own machine. A real one needs proper access control.
